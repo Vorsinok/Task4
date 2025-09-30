@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "type":"module",
+  "dependencies": {
+    "ascii-table": "^0.0.9",
+    "asciitable": "^0.0.7",
+    "readline-sync": "^1.4.10",
+    "yargs": "^18.0.0"
+  }
+}
