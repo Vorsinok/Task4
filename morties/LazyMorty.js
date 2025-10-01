@@ -1,5 +1,5 @@
 import BaseMorty from '../baseMorty.js';
-import calculateWinProbability from '../winProbabilityCalculator.js';
+import WinProbabilityCalculator from '../winProbabilityCalculator.js';
 
 export default class LazyMorty extends BaseMorty {
     constructor(numBoxes) {
@@ -11,10 +11,10 @@ export default class LazyMorty extends BaseMorty {
         const keep = new Set([selectedBox, portalIndex]);
         let removable = boxes.map(b => b.index).filter(i => !keep.has(i));
         removable = removable.sort((a, b) => a - b);
-        return { removed: removable.slice(0, this.numBoxes - 2), pretendIndex: null };
+        return { removed: removable.slice(0, this.numBoxes - 2) };
     }
 
     calculateWinProbability(switching) {
-        return calculateWinProbability(this.numBoxes, switching);
+        return WinProbabilityCalculator.calculate(this.numBoxes, switching);
     }
 }

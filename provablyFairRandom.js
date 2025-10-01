@@ -2,12 +2,11 @@ import readlineSync from 'readline-sync';
 import RandomKeyManager from './randomKeyManager.js';
 
 export default class ProvablyFairRandom {
-    constructor(mortyValue, rickValue, finalValue, keyHex, hmac, range) {
+    constructor(mortyValue, rickValue, finalValue, keyHex, range) {
         this.mortyValue = mortyValue;
         this.rickValue = rickValue;
         this.finalValue = finalValue;
         this.keyHex = keyHex;
-        this.hmac = hmac;
         this.range = range; 
     }
 
@@ -17,6 +16,7 @@ export default class ProvablyFairRandom {
         const key = RandomKeyManager.generateKey();
         const mortyValue = RandomKeyManager.randomInt(range);
         const hmac = RandomKeyManager.hmacSha3_256(mortyValue, key);
+        console.log(`Morty: HMAC${hmacLabel}=${hmac}`);
 
         let rickValue;
         while (true) {
@@ -31,13 +31,13 @@ export default class ProvablyFairRandom {
         }
 
         const finalValue = (mortyValue + rickValue) % range;
-        return new ProvablyFairRandom(mortyValue, rickValue, finalValue, key.toString('hex').toUpperCase(), `=${hmac}`, range);
+        return new ProvablyFairRandom(mortyValue, rickValue, finalValue, key.toString('hex').toUpperCase(), range);
     }
 
     showDetails(label) {
         const ordinal = label === '1' ? '1st' : label === '2' ? '2nd' : `${label}th`;
         console.log(`Morty: Aww man, my ${ordinal} random value is ${this.mortyValue}.`);
-        console.log(`Morty: KEY${label}${this.keyHex}`);
+        console.log(`Morty: KEY${label}=${this.keyHex}`);
         console.log(`Morty: So the ${ordinal} fair number is (${this.rickValue} + ${this.mortyValue}) % ${this.range} = ${this.finalValue}.`);
     }
 }

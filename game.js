@@ -27,7 +27,7 @@ export default class Game {
 
         let initialGuess;
         while (true) {
-            const ans = readlineSync.question(`Morty: Okay, okay, I hid the gun. What's your guess [0,${this.numBoxes})\nRick: `).trim();
+            const ans = readlineSync.question(`Morty: Okay, okay, I hid the gun. What's your guess [0,${this.numBoxes})?\nRick: `).trim();
             const parsed = parseInt(ans, 10);
             if (!Number.isNaN(parsed) && parsed >= 0 && parsed < this.numBoxes) {
                 initialGuess = parsed;
@@ -44,10 +44,10 @@ export default class Game {
             }
         };
 
-        const { removed, pretendIndex } = this.morty.chooseBoxesToRemove(initialGuess, boxes, pfHelper);
+        const { removed } = this.morty.chooseBoxesToRemove(initialGuess, boxes, pfHelper);
         const removedSet = new Set(removed);
         const remaining = boxes.filter(b => !removedSet.has(b.index)).map(b => b.index);
-        console.log(`Morty: I'm keeping the box you chose, I mean ${initialGuess}, and the box ${remaining.find(i => i !== initialGuess)}${pretendIndex ? ` because random ${pretendIndex}` : ''}.`);
+        console.log(`Morty: I'm keeping the box you chose, I mean ${initialGuess}, and the box ${remaining.find(i => i !== initialGuess)}.`);
 
         let switchChoice;
         while (true) {
@@ -65,7 +65,7 @@ export default class Game {
 
         const won = finalChosenIndex === portalIndex;
         if (won) {
-            console.log(`Morty: Aww man, you won, Rick. Good job!`);
+            console.log(`Morty: Aww man, you won, Rick.`);
         } else {
             console.log(`Morty: Aww man, you lost, Rick. Now we gotta go on one of *my* adventures!`);
         }
@@ -112,7 +112,10 @@ export default class Game {
                     }
                     console.log('Morty: Must be integer > 2 — try again or press Enter.');
                 }
-                if (newBoxes) this.numBoxes = newBoxes;
+                if (newBoxes) {
+                    this.numBoxes = newBoxes;
+                    this.morty = new this.morty.constructor(this.numBoxes);
+                }
             } catch (err) {
                 console.error(`Morty: Oops, Rick... ${err.message}. Try again later?`);
                 break;

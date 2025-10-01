@@ -1,11 +1,11 @@
 import ArgParser from './argParser.js';
-import loadMorty from './mortyLoader.js';
+import MortyLoader from './mortyLoader.js';
 import Game from './game.js';
 
 export default async function main() {
     try {
         const parser = new ArgParser(process.argv);
-        const morty = await loadMorty(parser.mortyClass, parser.mortyPath, parser.boxes);
+        const morty = await MortyLoader.load(parser.mortyClass, parser.mortyPath, parser.boxes);
         const game = new Game(parser.boxes, morty);
         await game.start();
     } catch (err) {
